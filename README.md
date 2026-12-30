@@ -75,8 +75,16 @@ unchanged from the supplement package (`supplement-2026-12-30/A18-Supplement/sta
 An earlier version of `mys70b.c` read `W[qlist[q][a]]` in the class bound of
 the terminal phase, where the stored indices refer to `D`. That bound was too
 strong and discarded cases the correct bound keeps. The version here reads
-`D[qlist[q][a]]`. The counters printed by the program are counted before that
-step and are unaffected, but the search itself is not: run the corrected file.
+`D[qlist[q][a]]`.
+
+What the correction changes, and what it does not: the second-link count, the
+count after the K rule, the third-link option count and the rest sum are all
+counted before that step, so they are identical in both versions. The number of
+search nodes, the second to last field of each output line, does change, because
+the bound decides how much of the search is entered; on root 3-2, over the first
+twenty second links, 382,435 with the error against 677,608 with the fix. The
+search result itself is only trustworthy in the corrected version: run this
+file, not the earlier one.
 
 ## What the numbers are
 
