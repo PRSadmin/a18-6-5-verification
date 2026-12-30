@@ -33,11 +33,15 @@ unchanged from the supplement package (`supplement-2026-12-30/A18-Supplement/sta
   Prints its numbers and writes `indep.log`.
 - `s2b.py` — the rooted-form coverage: the rooting procedure applied to the 23
   representatives generates exactly the 6690 rooted links.
-- `cov.py` — coverage of the partner positions: every one of the 279 supplied
-  permutations is tested as a genuine isomorphism (blocks to blocks, fixing the
-  first centre), and the number of distinct partner positions reached is
-  counted per type. Needs `roots`, `allroots` and `links.txt`. It takes several
-  minutes, because the isomorphism test is written for clarity rather than speed.
+- `cov.py` — coverage of the partner positions. For each of the 23
+  representatives it computes the orbit closure of the supplied partner
+  positions under the automorphism group of the link, by testing for each
+  candidate position whether an automorphism of the block system sends the
+  supplied position to it. It reports the number of distinct positions reached
+  per type and their total (279), and flags any type below eleven. It does not
+  read `coverage.json`; that file is not part of the package. Needs `roots`,
+  `allroots` and `links.txt`. It takes several minutes, because the isomorphism
+  test is written for clarity rather than speed.
 - `pairchk2.py` — the local bound `b(v) <= c(e,t)` of K221.md, which the
   supplement delegates to `pairs.cpp`: both 5x5 patterns, the pool of compatible
   quadruples, and every pairwise-compatible family of size 17, 18 and 19, with
@@ -52,7 +56,9 @@ unchanged from the supplement package (`supplement-2026-12-30/A18-Supplement/sta
   and `masks`.
 - `orbits.py` — computes, for every row, the automorphism group of the 20-block
   link (by colour refinement and backtracking) and the orbit of the second
-  centre position under it. Writes `orbits.json`.
+  centre position under it. Writes `orbits.json`. `indep.py` compares its K
+  values against a `logs` directory when one is present, and says so and skips
+  that comparison when there is none, which is the case in this repository.
 - `setmask.py` — the strongest mask check: an isomorphism from each row to the
   first row of its type, and then the comparison of each mask with the union of
   the earlier rows' orbits, as a set. Needs `roots`, `masks` and the output of
@@ -63,6 +69,14 @@ unchanged from the supplement package (`supplement-2026-12-30/A18-Supplement/sta
   Each line is one root: type, branch, K, second links, second links after the
   K rule, third-link options, third-link options kept, rest sum, search nodes,
   seconds. A `FOUND` line would be a 70-word code.
+
+## A correction in the search program
+
+An earlier version of `mys70b.c` read `W[qlist[q][a]]` in the class bound of
+the terminal phase, where the stored indices refer to `D`. That bound was too
+strong and discarded cases the correct bound keeps. The version here reads
+`D[qlist[q][a]]`. The counters printed by the program are counted before that
+step and are unaffected, but the search itself is not: run the corrected file.
 
 ## What the numbers are
 
