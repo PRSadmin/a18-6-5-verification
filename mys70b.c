@@ -146,7 +146,7 @@ static void terminal(int p, int k, u32 *u)
         if (q == p) continue;
         u32 cls[33]; int l = 0, full = 0;
         for (int a = 0; a < qn[q]; a++) {
-            u32 v = W[qlist[q][a]];
+            u32 v = D[qlist[q][a]];
             int h = 0;
             for (; h < l; h++) if (pc(cls[h] & v) >= 3) { cls[h] &= v; break; }
             if (h == l) { if (l == 32) { full = 1; break; } cls[l++] = v; }
